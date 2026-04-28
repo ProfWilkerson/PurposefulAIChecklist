@@ -1,0 +1,1143 @@
+<!-- /* ══════════════════════════════════════════════════════════════════
+AI SKILL DEVELOPMENT CHECKLIST FOR FACULTY
+Purposeful & Practical: Teaching with AI at Ivy Tech Webinar Series
+Designed by Amanda Wilkerson, 2026
+For questions or feedback, contact Amanda at <amccoy87@ivytech.edu>
+
+Copyright (C) <2026> <Amanda Wilkerson>
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or 
+  any later version.
+    
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program. If not, see https://www.gnu.org/licenses .
+════════════════════════════════════════════════════════════════════ */ -->
+
+
+  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Skill Development Plan for Faculty — Ivy Tech Community College</title>
+<base target="_blank">
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════════════════════ */
+:root {
+  /* IvyTech Green — primary brand */
+  --ivy:          #007A33;
+  --ivy-dark:     #005724;
+  --ivy-deeper:   #003D1A;
+  --ivy-light:    #E8F5EE;
+  --ivy-border:   #A7D3B8;
+
+  /* Blue — Stage 2 accent */
+  --blue:         #1D4ED8;
+  --blue-dark:    #1E3A8A;
+  --blue-light:   #EEF2FF;
+  --blue-border:  #A5B4FC;
+
+  /* Orange — Stage 3 accent */
+  --orange:       #C2410C;
+  --orange-dark:  #7C2D12;   /* use for text on light bg — passes 7.8:1 */
+  --orange-light: #FFF4ED;
+  --orange-border:#FDBA74;
+
+  /* Purple — Stage 4 accent */
+  --purple:       #6D28D9;
+  --purple-dark:  #4C1D95;
+  --purple-light: #F4F0FE;
+  --purple-border:#C4B5FD;
+
+  /* Neutrals */
+  --text:         #111827;
+  --text-sec:     #374151;
+  --text-muted:   #6B7280;
+  --surface:      #F9FAFB;
+  --border:       #E5E7EB;
+  --border-dark:  #D1D5DB;
+  --white:        #FFFFFF;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: letter; margin: 0.6in 0.65in; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   BASE TYPOGRAPHY
+═══════════════════════════════════════════════════════════════════ */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACCESSIBILITY: SKIP LINK
+═══════════════════════════════════════════════════════════════════ */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 12px;
+  z-index: 9999;
+  background: var(--ivy-dark);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: 0 0 6px 6px;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: top 0.15s;
+}
+.skip-link:focus { top: 0; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACCESSIBILITY: FOCUS INDICATORS
+═══════════════════════════════════════════════════════════════════ */
+:focus-visible {
+  outline: 3px solid var(--ivy);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.top-bar :focus-visible,
+.top-bar button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+/* Remove default outline when focus-visible is supported */
+:focus:not(:focus-visible) { outline: none; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACCESSIBILITY: REDUCED MOTION
+═══════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  .snav-btn, .print-btn, .osb, .check-item { transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+  .skip-link { transition: top 0.15s; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SCREEN WRAPPER
+═══════════════════════════════════════════════════════════════════ */
+@media screen {
+  body { background: #DEE3E8; padding-top: 72px; }
+  .page-wrap {
+    background: var(--white);
+    max-width: 8.5in;
+    margin: 0 auto 32px;
+    padding: 0.6in 0.65in;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 10px 30px -5px rgba(0,0,0,0.12);
+    border-radius: 2px;
+  }
+}
+@media print {
+  body {
+    background: var(--white);
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-wrap { margin: 0; padding: 0; }
+  .no-print { display: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   TOP BAR — screen only
+═══════════════════════════════════════════════════════════════════ */
+.top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, var(--ivy-deeper) 0%, var(--ivy-dark) 55%, var(--ivy) 100%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  height: 64px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.top-bar-brand {
+  color: var(--white);
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.35;
+  white-space: nowrap;
+  padding-right: 16px;
+  margin-right: 8px;
+  border-right: 1px solid rgba(255,255,255,0.2);
+}
+.top-bar-brand span { display: block; font-weight: 400; font-size: 10px; opacity: 0.78; margin-top: 1px; }
+
+nav[aria-label="Stage navigation"] { display: flex; gap: 5px; flex: 1; overflow-x: auto; }
+
+.snav-btn {
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.88);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.snav-btn:hover { background: rgba(255,255,255,0.2); color: var(--white); border-color: rgba(255,255,255,0.5); }
+.snav-btn[aria-pressed="true"].active-s0 { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.6); color: var(--white); }
+.snav-btn[aria-pressed="true"].active-s1 { background: var(--ivy); border-color: #00A347; color: var(--white); box-shadow: 0 0 0 2px rgba(255,255,255,0.4); }
+.snav-btn[aria-pressed="true"].active-s2 { background: var(--blue); border-color: #3B82F6; color: var(--white); box-shadow: 0 0 0 2px rgba(255,255,255,0.4); }
+.snav-btn[aria-pressed="true"].active-s3 { background: var(--orange); border-color: #F97316; color: var(--white); box-shadow: 0 0 0 2px rgba(255,255,255,0.4); }
+.snav-btn[aria-pressed="true"].active-s4 { background: var(--purple); border-color: #8B5CF6; color: var(--white); box-shadow: 0 0 0 2px rgba(255,255,255,0.4); }
+
+.print-btn {
+  background: rgba(255,255,255,0.95);
+  color: var(--ivy-dark);
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 6px;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.print-btn:hover { background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+@media print { .top-bar, .skip-link { display: none; } }
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAGE VISIBILITY
+═══════════════════════════════════════════════════════════════════ */
+.stage-section { display: none; }
+.stage-section.visible { display: block; }
+.overview-section { display: block; }
+.overview-section.hidden { display: none; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   DOCUMENT HEADER (per stage)
+═══════════════════════════════════════════════════════════════════ */
+.doc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12pt;
+  margin-bottom: 14pt;
+  border-bottom: 2.5px solid var(--ivy);
+}
+.doc-header-left .org {
+  font-size: 8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2pt;
+  color: var(--ivy-dark);
+  margin-bottom: 4pt;
+}
+.doc-header-left h1 {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--ivy-deeper);
+  line-height: 1.2;
+  margin-bottom: 3pt;
+}
+.doc-header-left .doc-sub { font-size: 9pt; color: var(--text-muted); }
+
+.stage-badge-large {
+  display: inline-block;
+  padding: 6pt 15pt;
+  border-radius: 6px;
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--white);
+  text-align: center;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.badge-s1 { background: linear-gradient(135deg, var(--ivy-dark), var(--ivy)); }
+.badge-s2 { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); }
+.badge-s3 { background: linear-gradient(135deg, var(--orange-dark), var(--orange)); }
+.badge-s4 { background: linear-gradient(135deg, var(--purple-dark), var(--purple)); }
+.stage-meta { font-size: 8.5pt; color: var(--text-muted); margin-top: 5pt; text-align: right; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAGE BANNER
+═══════════════════════════════════════════════════════════════════ */
+.stage-banner {
+  padding: 16pt 20pt 14pt;
+  border-radius: 8px;
+  margin-bottom: 10pt;
+  position: relative;
+  overflow: hidden;
+}
+/* Subtle inner-top highlight line */
+.stage-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(255,255,255,0.3);
+}
+.stage-banner h2 { font-size: 16.5pt; font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 4pt; }
+.stage-banner .banner-sub { font-size: 10pt; color: rgba(255,255,255,0.88); font-style: italic; line-height: 1.45; }
+
+.s1-banner { background: linear-gradient(135deg, var(--ivy-dark) 0%, #009940 100%); }
+.s2-banner { background: linear-gradient(135deg, var(--blue-dark) 0%, #2563EB 100%); }
+.s3-banner { background: linear-gradient(135deg, var(--orange-dark) 0%, #EA5A0C 100%); }
+.s4-banner { background: linear-gradient(135deg, var(--purple-dark) 0%, #7C3AED 100%); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   OVERVIEW PILLS
+═══════════════════════════════════════════════════════════════════ */
+.pill-row { display: flex; gap: 7pt; flex-wrap: wrap; margin-bottom: 12pt; }
+.pill {
+  padding: 3.5pt 11pt;
+  border-radius: 100px;
+  font-size: 8.5pt;
+  font-weight: 700;
+  border: 1.5px solid;
+  letter-spacing: 0.01em;
+}
+/* Use dark variants for text — ensures 4.5:1 contrast on tinted bg */
+.pill-s1 { border-color: var(--ivy);        color: var(--ivy-dark);    background: var(--ivy-light);    }
+.pill-s2 { border-color: var(--blue);       color: var(--blue-dark);   background: var(--blue-light);   }
+.pill-s3 { border-color: var(--orange);     color: var(--orange-dark); background: var(--orange-light); }
+.pill-s4 { border-color: var(--purple);     color: var(--purple-dark); background: var(--purple-light); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   SECTION HEADERS (h3)
+═══════════════════════════════════════════════════════════════════ */
+.sec-head {
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+  padding: 5.5pt 11pt;
+  margin-top: 12pt;
+  margin-bottom: 6pt;
+  color: var(--white);
+  border-radius: 4px;
+}
+.sh-s1 { background: linear-gradient(90deg, var(--ivy-dark), var(--ivy)); }
+.sh-s2 { background: linear-gradient(90deg, var(--blue-dark), var(--blue)); }
+.sh-s3 { background: linear-gradient(90deg, var(--orange-dark), var(--orange)); }
+.sh-s4 { background: linear-gradient(90deg, var(--purple-dark), var(--purple)); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   SECTION INTRO
+═══════════════════════════════════════════════════════════════════ */
+.sec-intro { font-size: 9.5pt; color: var(--text-sec); margin-bottom: 7pt; font-style: italic; line-height: 1.5; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   CHECKBOX ITEMS
+   Input is wrapped inside label for native label association (WCAG)
+═══════════════════════════════════════════════════════════════════ */
+.check-list { list-style: none; padding: 0; margin-bottom: 4pt; }
+.check-list li { margin-bottom: 5pt; padding: 0 2pt; }
+.check-list li label {
+  display: flex;
+  align-items: flex-start;
+  gap: 7pt;
+  cursor: pointer;
+  font-size: 10pt;
+  line-height: 1.5;
+  border-radius: 4px;
+  padding: 3pt 4pt;
+}
+.check-list li label:hover { background: var(--surface); }
+.check-list li label input[type="checkbox"] {
+  width: 13pt;
+  height: 13pt;
+  margin-top: 1pt;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--ivy);
+}
+.check-list li label strong { font-weight: 700; }
+
+/* Stage-specific checkbox accent */
+.s2-view .check-list li label input[type="checkbox"] { accent-color: var(--blue); }
+.s3-view .check-list li label input[type="checkbox"] { accent-color: var(--orange); }
+.s4-view .check-list li label input[type="checkbox"] { accent-color: var(--purple); }
+
+/* Sub-dot items */
+.sub-dot-list { list-style: none; padding: 5pt 0 2pt 20pt; margin: 0; }
+.sub-dot-list li {
+  display: flex;
+  gap: 7pt;
+  margin-bottom: 3pt;
+  font-size: 9.5pt;
+  color: var(--text-sec);
+  line-height: 1.45;
+}
+.sub-dot-list li::before { content: "·"; font-size: 18pt; line-height: 1; flex-shrink: 0; margin-top: -3pt; color: var(--text-muted); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   BULLET LIST (non-checkbox)
+═══════════════════════════════════════════════════════════════════ */
+.bullet-list { list-style: none; padding: 0; margin-bottom: 4pt; }
+.bullet-list li { display: flex; gap: 8pt; margin-bottom: 4pt; }
+.bullet-list li::before { content: "•"; font-size: 12pt; line-height: 1.35; flex-shrink: 0; }
+.bullet-list li span { font-size: 10pt; line-height: 1.45; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   MISTAKE LIST
+═══════════════════════════════════════════════════════════════════ */
+.mistake-list { list-style: none; padding: 0; margin-bottom: 4pt; }
+.mistake-list li { display: flex; gap: 8pt; margin-bottom: 5pt; }
+.mistake-list li::before {
+  content: "✕";
+  color: #B91C1C;    /* red — 5.9:1 on white */
+  font-weight: 700;
+  font-size: 10pt;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+.mistake-list li span { font-size: 10pt; line-height: 1.45; }
+.mistake-list li span strong { font-weight: 700; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESOURCES GRID
+═══════════════════════════════════════════════════════════════════ */
+.res-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 4pt;
+}
+.res-item {
+  padding: 6pt 9pt;
+  font-size: 9.5pt;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  line-height: 1.4;
+  background: var(--white);
+}
+.res-item:nth-child(2n) { border-right: none; }
+.res-item:nth-last-child(-n+2) { border-bottom: none; }
+.res-item:nth-child(odd) { background: var(--surface); }
+.res-item:nth-child(2n) { background: var(--white); }
+.res-item strong { display: block; font-size: 9pt; font-weight: 700; color: var(--text); margin-bottom: 1pt; }
+.res-item span { font-size: 8.5pt; color: var(--text-muted); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   PORTFOLIO ITEMS
+═══════════════════════════════════════════════════════════════════ */
+.project-list { list-style: none; padding: 0; }
+.project-list li { display: flex; align-items: flex-start; gap: 8pt; margin-bottom: 6pt; padding: 7pt 10pt; border-radius: 6px; font-size: 9.5pt; line-height: 1.45; }
+.proj-s1 { background: var(--ivy-light);    border-left: 3px solid var(--ivy); }
+.proj-s2 { background: var(--blue-light);   border-left: 3px solid var(--blue); }
+.proj-s3 { background: var(--orange-light); border-left: 3px solid var(--orange); }
+.proj-s4 { background: var(--purple-light); border-left: 3px solid var(--purple); }
+.project-list li label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8pt;
+  cursor: pointer;
+  width: 100%;
+}
+.project-list li label input[type="checkbox"] { width: 12pt; height: 12pt; margin-top: 1.5pt; flex-shrink: 0; cursor: pointer; accent-color: var(--ivy); }
+.project-list li label strong { display: block; font-weight: 700; margin-bottom: 1pt; }
+.s2-view .project-list li label input { accent-color: var(--blue); }
+.s3-view .project-list li label input { accent-color: var(--orange); }
+.s4-view .project-list li label input { accent-color: var(--purple); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   WEEK TABLE
+═══════════════════════════════════════════════════════════════════ */
+.week-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 4pt; border-radius: 6px; overflow: hidden; }
+.week-table td { padding: 6pt 9pt; border: 1px solid var(--border-dark); vertical-align: top; }
+.wk-label { font-weight: 700; white-space: nowrap; width: 68pt; }
+.wk-s1 { background: var(--ivy-light);    color: var(--ivy-dark);    }
+.wk-s2 { background: var(--blue-light);   color: var(--blue-dark);   }
+.wk-s3 { background: var(--orange-light); color: var(--orange-dark); }
+.wk-s4 { background: var(--purple-light); color: var(--purple-dark); }
+.week-table tr:nth-child(even) td:last-child { background: var(--surface); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESUME / LINKEDIN BOX
+═══════════════════════════════════════════════════════════════════ */
+.rl-box { border: 1.5px solid; border-radius: 6px; padding: 9pt 13pt; margin-bottom: 4pt; font-size: 9.5pt; }
+.rl-s1 { border-color: var(--ivy-border);    background: var(--ivy-light);    }
+.rl-s2 { border-color: var(--blue-border);   background: var(--blue-light);   }
+.rl-s3 { border-color: var(--orange-border); background: var(--orange-light); }
+.rl-s4 { border-color: var(--purple-border); background: var(--purple-light); }
+.rl-box p { margin-bottom: 5pt; line-height: 1.5; }
+.rl-box p:last-child { margin-bottom: 0; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   CHECKPOINT CALLOUT
+═══════════════════════════════════════════════════════════════════ */
+.cp-note { font-size: 9pt; font-style: italic; padding: 6pt 10pt; border-radius: 4px; margin-bottom: 6pt; line-height: 1.45; }
+.cp-s1 { background: var(--ivy-light);    color: var(--ivy-dark);    border-left: 3px solid var(--ivy); }
+.cp-s2 { background: var(--blue-light);   color: var(--blue-dark);   border-left: 3px solid var(--blue); }
+.cp-s3 { background: var(--orange-light); color: var(--orange-dark); border-left: 3px solid var(--orange); }
+.cp-s4 { background: var(--purple-light); color: var(--purple-dark); border-left: 3px solid var(--purple); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   DOC FOOTER
+═══════════════════════════════════════════════════════════════════ */
+.doc-footer {
+  margin-top: 18pt;
+  padding-top: 8pt;
+  border-top: 1px solid var(--border-dark);
+  font-size: 7.5pt;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   OVERVIEW PAGE
+═══════════════════════════════════════════════════════════════════ */
+.cover-eyebrow {
+  font-size: 8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5pt;
+  color: var(--ivy);
+  margin-bottom: 6pt;
+}
+.cover-title {
+  font-size: 23pt;
+  font-weight: 700;
+  color: var(--ivy-deeper);
+  line-height: 1.2;
+  margin-bottom: 5pt;
+}
+.cover-subtitle { font-size: 12pt; color: var(--text-sec); margin-bottom: 14pt; }
+.cover-rule { border: none; border-top: 2.5px solid var(--ivy); margin-bottom: 16pt; }
+
+.overview-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 14pt; border-radius: 6px; overflow: hidden; }
+.overview-table th { padding: 8pt 10pt; text-align: left; font-weight: 700; color: var(--white); }
+.overview-table td { padding: 7pt 10pt; border: 1px solid var(--border-dark); vertical-align: top; line-height: 1.45; }
+.ov-th1 { background: linear-gradient(90deg, var(--ivy-dark), var(--ivy)); }
+.ov-th2 { background: linear-gradient(90deg, var(--blue-dark), var(--blue)); }
+.ov-th3 { background: linear-gradient(90deg, var(--orange-dark), var(--orange)); }
+.ov-th4 { background: linear-gradient(90deg, var(--purple-dark), var(--purple)); }
+.ov-td1 { background: var(--ivy-light); }
+.ov-td2 { background: var(--blue-light); }
+.ov-td3 { background: var(--orange-light); }
+.ov-td4 { background: var(--purple-light); }
+
+.cover-instructions {
+  font-size: 9.5pt;
+  color: var(--text-sec);
+  line-height: 1.6;
+  padding: 11pt 14pt;
+  border: 1.5px solid var(--ivy-border);
+  border-radius: 6px;
+  background: var(--ivy-light);
+}
+.cover-instructions strong { color: var(--ivy-dark); font-weight: 700; }
+
+/* Stage launch buttons on overview */
+.overview-stage-btns { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 20pt; }
+.osb {
+  padding: 13pt 8pt;
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 11pt;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+.osb:hover { filter: brightness(1.1); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.osb span { display: block; font-size: 9pt; font-weight: 400; margin-top: 3pt; opacity: 0.9; }
+.osb-s1 { background: linear-gradient(135deg, var(--ivy-dark), var(--ivy)); }
+.osb-s2 { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); }
+.osb-s3 { background: linear-gradient(135deg, var(--orange-dark), var(--orange)); }
+.osb-s4 { background: linear-gradient(135deg, var(--purple-dark), var(--purple)); }
+@media print { .overview-stage-btns { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Skip navigation link -->
+<a class="skip-link no-print" href="#main-content">Skip to main content</a>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TOP BAR
+════════════════════════════════════════════════════════════════ -->
+<div class="top-bar no-print" role="banner">
+  <div class="top-bar-brand" aria-hidden="true">
+    AI Skill Development Plan
+    <span>Ivy Tech Community College</span>
+  </div>
+  <nav aria-label="Stage navigation">
+    <button class="snav-btn" onclick="showView('overview')" aria-pressed="true" id="btn-overview">Overview</button>
+    <button class="snav-btn" onclick="showView('s1')" aria-pressed="false" id="btn-s1">Stage 1 — Beginner</button>
+    <button class="snav-btn" onclick="showView('s2')" aria-pressed="false" id="btn-s2">Stage 2 — Developing</button>
+    <button class="snav-btn" onclick="showView('s3')" aria-pressed="false" id="btn-s3">Stage 3 — Intermediate</button>
+    <button class="snav-btn" onclick="showView('s4')" aria-pressed="false" id="btn-s4">Stage 4 — Advanced</button>
+  </nav>
+  <button class="print-btn" onclick="window.print()" aria-label="Print or save the currently displayed stage as PDF">🖨 Print This Stage</button>
+</div>
+
+<main id="main-content">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     OVERVIEW
+════════════════════════════════════════════════════════════════ -->
+<div class="overview-section" id="view-overview" aria-label="Overview">
+<div class="page-wrap">
+  <div class="cover-eyebrow">Ivy Tech Community College &nbsp;·&nbsp; Faculty Professional Development</div>
+  <h1 class="cover-title">AI Skill Development Checklist for Faculty</h1>
+  <p class="cover-subtitle"><em>Purposeful &amp; Practical: Teaching with AI at Ivy Tech</em> Webinar Series</p>
+  <hr class="cover-rule" aria-hidden="true">
+
+  <table class="overview-table" aria-label="Four-stage overview">
+    <thead>
+      <tr>
+        <th class="ov-th1" scope="col">Stage 1 — Beginner</th>
+        <th class="ov-th2" scope="col">Stage 2 — Developing</th>
+        <th class="ov-th3" scope="col">Stage 3 — Intermediate</th>
+        <th class="ov-th4" scope="col">Stage 4 — Advanced</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ov-td1"><strong>Building Your AI Foundation</strong></td>
+        <td class="ov-td2"><strong>Practical AI for Assessment &amp; Grading</strong></td>
+        <td class="ov-td3"><strong>AI as a Course Design &amp; Instruction Partner</strong></td>
+        <td class="ov-td4"><strong>Authentic Assessment &amp; Faculty Leadership</strong></td>
+      </tr>
+      <tr>
+        <td class="ov-td1">Sessions 1–3</td>
+        <td class="ov-td2">Sessions 4–5</td>
+        <td class="ov-td3">Sessions 6–7</td>
+        <td class="ov-td4">Sessions 8–9</td>
+      </tr>
+      <tr>
+        <td class="ov-td1">4–6 weeks</td>
+        <td class="ov-td2">4–6 weeks</td>
+        <td class="ov-td3">4–6 weeks</td>
+        <td class="ov-td4">Ongoing</td>
+      </tr>
+      <tr>
+        <td class="ov-td1">Philosophy, transparency, tool exploration, FERPA basics</td>
+        <td class="ov-td2">Black Belt Prompting, AI-resistant assessments, rubrics, IgniteAI</td>
+        <td class="ov-td3">Backward Design, UDL, objectives, modality conversion, prompt libraries</td>
+        <td class="ov-td4">VOICE Framework, AI detector research, NACE 2026, campus leadership</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cover-instructions">
+    <strong>How to use this checklist:</strong> Each stage is printed and used separately so choose any stage that reflects where you are right now. You are welcome to begin at whichever stage best matches your current experience with AI in teaching, and to move between stages at your own discretion and pace. Readiness Checkpoints are included as a helpful self-assessment tool and are <em>encouraged</em>, but completing them is not required before advancing. Select a stage above (on screen) or use the navigation bar to view and print its checklist.
+  </div>
+
+  <div class="overview-stage-btns no-print" role="group" aria-label="Open a stage">
+    <button class="osb osb-s1" onclick="showView('s1')">Stage 1<span>Beginner →</span></button>
+    <button class="osb osb-s2" onclick="showView('s2')">Stage 2<span>Developing →</span></button>
+    <button class="osb osb-s3" onclick="showView('s3')">Stage 3<span>Intermediate →</span></button>
+    <button class="osb osb-s4" onclick="showView('s4')">Stage 4<span>Advanced →</span></button>
+  </div>
+
+  <div class="doc-footer" aria-label="Document footer">
+    <span>AI Skill Development Plan for Faculty &nbsp;·&nbsp; Ivy Tech Community College &nbsp;·&nbsp; 2026</span>
+    <span>Grounded in Sessions 1–9</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     STAGE 1 — BEGINNER
+════════════════════════════════════════════════════════════════ -->
+<div class="stage-section s1-view" id="view-s1" aria-label="Stage 1: Beginner">
+<div class="page-wrap">
+  <div class="doc-header">
+    <div class="doc-header-left">
+      <div class="org">Ivy Tech Community College &nbsp;·&nbsp; Faculty Professional Development</div>
+      <h1>AI Skill Development Plan for Faculty</h1>
+      <div class="doc-sub">Purposeful &amp; Practical: Teaching with AI at Ivy Tech &nbsp;·&nbsp; Sessions 1–3</div>
+    </div>
+    <div class="doc-header-right">
+      <div class="stage-badge-large badge-s1">STAGE ONE<br>Beginner</div>
+      <div class="stage-meta">Timeline: 4–6 Weeks</div>
+    </div>
+  </div>
+
+  <div class="stage-banner s1-banner">
+    <h2>Building Your AI Foundation</h2>
+    <p class="banner-sub">Develop your AI teaching philosophy, communicate transparently with students, and explore basic AI tools safely within FERPA guidelines.</p>
+  </div>
+  <div class="pill-row" aria-label="Stage at a glance">
+    <span class="pill pill-s1">📚 Sessions 1, 2 &amp; 3</span>
+    <span class="pill pill-s1">🕐 4–6 Weeks</span>
+    <span class="pill pill-s1">🎯 Philosophy · Communication · Exploration</span>
+  </div>
+
+  <h3 class="sec-head sh-s1">Learning Focus</h3>
+  <p class="sec-intro">Before touching tools, build your philosophy. It guides everything that follows. You'll develop a foundational AI stance, learn to communicate transparently with students, and explore AI tools safely within FERPA guidelines.</p>
+
+  <h3 class="sec-head sh-s1">Specific Actions</h3>
+  <ul class="check-list" aria-label="Specific actions checklist">
+    <li><input type="checkbox"> Complete the <strong>AI Stance Reflection</strong> (Session 1): identify where you currently stand on AI in your classroom</li>
+    <li><input type="checkbox"> Position yourself on the <b>AI Assessment Scale</b> (Session 1): No AI → AI Planning → AI Collaboration → Full AI → AI Exploration</li>
+    <li><input type="checkbox"> Draft a 1–2 paragraph <strong>AI Teaching Philosophy</strong> statement ready for a course syllabus</li>
+    <li><input type="checkbox"> Apply the <strong>Transparency Triad</strong> (Sessions 1–2) to at least one course: Expectations + Boundaries + Rationale</li>
+    <li><input type="checkbox"> Review the <strong>Use-Misuse-Dishonesty Continuum</strong> (Session 2): identify examples from your discipline</li>
+    <li><input type="checkbox"> Explore at least 3 AI tools hands-on (Session 3): ChatGPT, Perplexity AI, Canva Magic Studio, or Padlet</li>
+    <li><input type="checkbox"> Review the <strong>Faculty AI Safety Guardrails</strong> (Session 3) and bookmark the key do's and don'ts</li>
+    <li><input type="checkbox"> Review <strong>FERPA implications</strong> for AI tool use (Session 3): know what student data cannot enter AI tools</li>
+    <li><input type="checkbox"> Practice the <strong>"Pause &amp; Question" Framework</strong> (Session 2) on 3 different AI-generated outputs</li>
+    <li><input type="checkbox"> Explore the <strong>DEC AI Literacy Framework</strong> (Session 2): 5 dimensions at 3 competency levels. Where are your students?</li>
+    <li><input type="checkbox"> Review the <strong>6 Tenets of Postplagiarism</strong> (Session 1) to understand the evolving academic integrity landscape</li>
+  </ul>
+
+  <h3 class="sec-head sh-s1">Free &amp; Low-Cost Resources</h3>
+  <div class="res-grid" role="list" aria-label="Resources">
+    <div class="res-item" role="listitem"><a href="https://chat.openai.com" rel="noopener noreferrer"><strong>ChatGPT</strong></a><span> Free tier available</span></div>
+    <div class="res-item" role="listitem"><a href="https://perplexity.ai" rel="noopener noreferrer"><strong>Perplexity AI</strong></a><span>Free, great for research</span></div>
+    <div class="res-item" role="listitem"><a href="https://canva.com/education" rel="noopener noreferrer"><strong>Canva Magic Studio</strong></a><span>Free for educators</span></div>
+    <div class="res-item" role="listitem"><a href="https://padlet.com" rel="noopener noreferrer"><strong>Padlet</strong></a><span>Free tier available</span></div>
+    <div class="res-item" role="listitem"><a href="https://www.digitaleducationcouncil.com/post/digital-education-council-ai-literacy-framework" rel="noopener noreferrer"><strong>DEC AI Literacy Framework</strong></a><span>Free resource</span></div>
+    <div class="res-item" role="listitem"><a href="https://ivytechccofindiana.sharepoint.com/sites/TeachingLearningCommunicationSite/SitePages/Purpo.aspx" rel="noopener noreferrer"><strong>Webinar Slides (Sessions 1–3)</strong></a><span>Faculty resource library</span></div>
+  </div>
+
+  <h3 class="sec-head sh-s1">Portfolio Projects</h3>
+  <p class="sec-intro">Build artifacts you can continue to reference and reuse.</p>
+  <ul class="project-list" aria-label="Portfolio project checklist">
+    <li class="proj-s1"><label><input type="checkbox"> <div><strong>AI Teaching Philosophy Statement</strong> (1–2 paragraphs, ready for your course syllabus)</div></label></li>
+    <li class="proj-s1"><label><input type="checkbox"> <div><strong>AI Course Statement Draft</strong> Use the Transparency Triad including your expectations, boundaries, and rationale</div></label></li>
+    <li class="proj-s1"><label><input type="checkbox"> <div><strong>AI Tool Exploration Log</strong> 3 tools × 3 use cases each, with personal reflections on what worked and what surprised you</div></label></li>
+  </ul>
+
+  <h3 class="sec-head sh-s1">Readiness Checkpoints</h3>
+  <p class="cp-note cp-s1">These checkpoints are a helpful self-assessment gauge. Completing them is encouraged, but you may advance at your own discretion.</p>
+  <ul class="check-list" aria-label="Readiness checkpoints">
+    <li><label><input type="checkbox"> I can explain my AI stance and teaching philosophy in my own words to a colleague</label></li>
+    <li><label><input type="checkbox"> I have positioned myself on the AI Assessment Scale and can explain my reasoning</label></li>
+    <li><label><input type="checkbox"> I have drafted an AI course policy using the Transparency Triad</label></li>
+    <li><label><input type="checkbox"> I have hands-on experience with at least 3 AI tools and can describe their basic capabilities</label></li>
+    <li><label><input type="checkbox"> I understand FERPA implications and what student data must never enter AI tools</label></li>
+    <li><label><input type="checkbox"> I can distinguish AI misuse from academic dishonesty and explain the difference to students</label></li>
+    <li><label><input type="checkbox"> I have practiced the "Pause &amp; Question" Framework at least 3 times on real AI outputs</label></li>
+  </ul>
+
+  <h3 class="sec-head sh-s1">Weekly Practice Activities</h3>
+  <table class="week-table" aria-label="Weekly practice schedule">
+    <tbody>
+      <tr><td class="wk-label wk-s1">Week 1</td><td>Use ChatGPT for a personal task (vacation planning, recipe ideas). Write a 3-sentence reflection: What surprised me? What was off? What would I change about my prompt?</td></tr>
+      <tr><td class="wk-label wk-s1">Week 2</td><td>Draft your AI Teaching Philosophy. Share with one trusted colleague and ask for one question it raises. Revise based on the conversation.</td></tr>
+      <tr><td class="wk-label wk-s1">Week 3</td><td>Create an AI course policy for one class using the Transparency Triad. Compare your policy with a peer's and note what's different and why.</td></tr>
+      <tr><td class="wk-label wk-s1">Week 4</td><td>Try Perplexity AI or Canva Magic Studio. Document one specific teaching application you'd use and your reasoning.</td></tr>
+      <tr><td class="wk-label wk-s1">Weeks 5–6</td><td>Apply the "Pause &amp; Question" Framework to AI content 3 times. Reflect on your developing "Skeptical Intelligence"; aka your the capacity to critically interrogate what AI produces.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-head sh-s1">Resume &amp; LinkedIn Guidance</h3>
+  <div class="rl-box rl-s1">
+    <p><strong>Skills to add:</strong> AI Literacy in Higher Education &nbsp;|&nbsp; AI-Informed Course Policy Development</p>
+    <p><strong>LinkedIn post idea:</strong> Share your AI teaching philosophy in 2–3 sentences. Ask: "How do you talk to your students about AI? I'd love to hear your approach." Frame it as a professional reflection.</p>
+    <p><strong>Resume line:</strong> "Completed professional development in AI integration in higher education (<em>Teaching with AI at Ivy Tech</em> webinar series, Ivy Tech Community College, 2026)"</p>
+  </div>
+
+  <h3 class="sec-head sh-s1">Common Mistakes to Avoid</h3>
+  <ul class="mistake-list" aria-label="Common mistakes">
+    <li><span><strong>Jumping to tools before developing your philosophy</strong>: your philosophy guides how and why you use tools. Without it, tool use is reactive and inconsistent.</span></li>
+    <li><span><strong>Creating a policy that is all restrictions with no guidance</strong>: students need direction and rationale, not just prohibition. A "just say no" policy leaves them without a compass.</span></li>
+    <li><span><strong>Skipping the FERPA review</strong>: entering student-identifying information into AI tools is a real compliance risk.</span></li>
+    <li><span><strong>Accepting AI output without the "Pause &amp; Question" Framework</strong>: AI outputs require critical interrogation. Never use AI content without evaluating it first.</span></li>
+    <li><span><strong>Treating "AI-resistant" as your end goal</strong>: the goal is learning-rich design, not AI avoidance.</span></li>
+  </ul>
+
+  <div class="doc-footer">
+    <span>Stage 1: Beginner &nbsp;·&nbsp; AI Skill Development Plan &nbsp;·&nbsp; Ivy Tech Community College &nbsp;·&nbsp; 2026</span>
+    <span>Sessions 1–3 &nbsp;·&nbsp; 4–6 Weeks</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     STAGE 2 — DEVELOPING
+════════════════════════════════════════════════════════════════ -->
+<div class="stage-section s2-view" id="view-s2" aria-label="Stage 2: Developing">
+<div class="page-wrap">
+  <div class="doc-header">
+    <div class="doc-header-left">
+      <div class="org">Ivy Tech Community College &nbsp;·&nbsp; Faculty Professional Development</div>
+      <h1>AI Skill Development Plan for Faculty</h1>
+      <div class="doc-sub">Purposeful &amp; Practical: Teaching with AI at Ivy Tech &nbsp;·&nbsp; Sessions 4–5</div>
+    </div>
+    <div class="doc-header-right">
+      <div class="stage-badge-large badge-s2">STAGE TWO<br>Developing</div>
+      <div class="stage-meta">Timeline: 4–6 Weeks</div>
+    </div>
+  </div>
+
+  <div class="stage-banner s2-banner">
+    <h2>Practical AI Tools for Assessment &amp; Grading</h2>
+    <p class="banner-sub">Use AI as a co-pilot for assessment design, while critically evaluating every output before it reaches a student.</p>
+  </div>
+  <div class="pill-row" aria-label="Stage at a glance">
+    <span class="pill pill-s2">📚 Sessions 4 &amp; 5</span>
+    <span class="pill pill-s2">🕐 4–6 Weeks</span>
+    <span class="pill pill-s2">🎯 Assessments · Rubrics · Prompt Mastery</span>
+  </div>
+
+  <h3 class="sec-head sh-s2">Learning Focus</h3>
+  <p class="sec-intro">With your philosophy in place, you begin using AI as a practical co-pilot for the time-consuming work of assessment design. You'll move from basic prompting to Black Belt Prompting, use IgniteAI in IvyLearn, and learn to critically evaluate every AI-generated item before it reaches a student.</p>
+
+  <h3 class="sec-head sh-s2">Specific Actions</h3>
+  <ul class="check-list" aria-label="Specific actions checklist">
+    <li><input type="checkbox"> Write <strong>"lame" vs. "productive" prompts</strong> for the same task and compare outputs side by side (Session 4)</li>
+    <li><input type="checkbox"> Practice <strong>Black Belt Prompting</strong> (Session 4): specific context + clear role + detailed output instructions + discipline examples</li>
+    <li><input type="checkbox"> Design at least <strong>2 AI-resistant quiz questions</strong> for your course (Session 4): scenario-based, applied, personal, or process-oriented</li>
+    <li><input type="checkbox"> Use <strong>Canvas Quiz Item Analysis</strong> to evaluate the quality and discrimination of a quiz you've created (Session 4)</li>
+    <li><input type="checkbox"> Generate quiz questions using ChatGPT. Review each for discipline-specific accuracy, Bloom's level, and potential bias</li>
+    <li><input type="checkbox"> Generate a <strong>rubric using AI</strong> (ChatGPT or IgniteAI): document what you changed and why before using it</li>
+    <li><input type="checkbox"> Explore <strong>IgniteAI's Question Authoring</strong> tool in IvyLearn (Session 5)</li>
+    <li><input type="checkbox"> Explore <strong>IgniteAI's Rubric Generator</strong> in IvyLearn (Session 5)</li>
+    <li><input type="checkbox"> Review <strong>FERPA compliance</strong> for AI-assisted grading workflows and confirm no student-identifying data enters AI tools</li>
+    <li><input type="checkbox"> Design at least <strong>1 AI-integrated assessment</strong> where students use AI intentionally as part of the process</li>
+  </ul>
+
+  <h3 class="sec-head sh-s2">Free &amp; Low-Cost Resources</h3>
+  <div class="res-grid" role="list" aria-label="Resources">
+    <div class="res-item" role="listitem"><a href="https://ivylearn.ivytech.edu" rel="noopener noreferrer"><strong>IgniteAI in IvyLearn</strong></a><span>Free and already available within IvyLearn</span></div>
+    <div class="res-item" role="listitem"><a href="https://chat.openai.com" rel="noopener noreferrer"><strong>ChatGPT</strong></a><span>Free tier available</span></div>
+    <div class="res-item" role="listitem"><a href="https://ivylearn.ivytech.edu" rel="noopener noreferrer"><strong>Canvas Quiz Item Analysis</strong></a><span>Free and already available within IvyLearn</span></div>
+    <div class="res-item" role="listitem"><a href="https://ivytechccofindiana.sharepoint.com/sites/TeachingLearningCommunicationSite/SitePages/Purpo.aspx" rel="noopener noreferrer"><strong>Session 4 Slides</strong></a><span>AI in Quiz &amp; Exam Creation</span></div>
+    <div class="res-item" role="listitem"><a href="https://ivytechccofindiana.sharepoint.com/sites/TeachingLearningCommunicationSite/SitePages/Purpo.aspx" rel="noopener noreferrer"><strong>Session 5 Slides</strong></a><span>Practical Tools for Teaching &amp; Productivity</span></div>
+    <div class="res-item" role="listitem"><a href="https://ecampus.oregonstate.edu/faculty/artificial-intelligence-tools/blooms-taxonomy-revisited/" rel="noopener noreferrer"><strong>Bloom's Taxonomy with AI Resources</strong></a><span> Oregon State University </span></div>
+  </div>
+
+  <h3 class="sec-head sh-s2">Portfolio Projects</h3>
+  <p class="sec-intro">Each project should include the AI prompts you used and your documented edits. Demonstrate critical AI use, not passive acceptance.</p>
+  <ul class="project-list" aria-label="Portfolio project checklist">
+    <li class="proj-s2"><label><input type="checkbox"> <div><strong>Assessment Sample Pack</strong> A quiz with 5 questions: 2 standard, 2 AI-resistant, 1 AI-integrated; AI prompts documented</div></label></li>
+    <li class="proj-s2"><label><input type="checkbox"> <div><strong>Annotated AI Rubric</strong> AI-generated rubric with your edits highlighted and a rationale explaining each change</div></label></li>
+    <li class="proj-s2"><label><input type="checkbox"> <div><strong>Prompt Evolution Log</strong> One task shown through 3+ iterations from a 1-sentence prompt → Black Belt prompt, with output comparisons</div></label></li>
+  </ul>
+
+  <h3 class="sec-head sh-s2">Readiness Checkpoints</h3>
+  <p class="cp-note cp-s2">These checkpoints are a helpful self-assessment gauge. Completing them is encouraged, but you may advance at your own discretion.</p>
+  <ul class="check-list" aria-label="Readiness checkpoints">
+    <li><label><input type="checkbox"> I have written and compared at least 5 prompts for the same task, from basic to Black Belt</label></li>
+    <li><label><input type="checkbox"> I can write a Black Belt Prompt: specific, contextualized, role-based, with clear output format instructions</label></li>
+    <li><label><input type="checkbox"> I have created at least 2 AI-resistant assessment questions specific to my discipline</label></li>
+    <li><label><input type="checkbox"> I have used Canvas Quiz Item Analysis to evaluate assessment quality</label></li>
+    <li><label><input type="checkbox"> I have generated a rubric with AI and documented my edits before using it with students</label></li>
+    <li><label><input type="checkbox"> I can navigate IgniteAI's Question Authoring and Rubric Generator tools in IvyLearn</label></li>
+    <li><label><input type="checkbox"> I can explain FERPA considerations in AI-assisted grading and what I do to stay compliant</label></li>
+  </ul>
+
+  <h3 class="sec-head sh-s2">Weekly Practice Activities</h3>
+  <table class="week-table" aria-label="Weekly practice schedule">
+    <tbody>
+      <tr><td class="wk-label wk-s2">Week 1</td><td>Write 5 prompts for the same task. Go from a single sentence to full Black Belt. Compare all 5 outputs. What changed? What improved?</td></tr>
+      <tr><td class="wk-label wk-s2">Week 2</td><td>Use IgniteAI to generate 10 quiz questions. Evaluate each for accuracy and Bloom's level. Substantially revise at least 3 before keeping them.</td></tr>
+      <tr><td class="wk-label wk-s2">Week 3</td><td>Design 2 AI-resistant questions for your current course. Reflect: What makes them resistant: authentic context, personal application, or applied reasoning?</td></tr>
+      <tr><td class="wk-label wk-s2">Week 4</td><td>Generate a rubric with AI for an actual upcoming assignment. Use it with student work. Note what needed adjustment for your specific course and students.</td></tr>
+      <tr><td class="wk-label wk-s2">Weeks 5–6</td><td>Build your Prompt Evolution Log. For each iteration, document: what you changed, why, and how the output improved. Aim for 3 full iterations of 2 different prompts.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-head sh-s2">Resume &amp; LinkedIn Guidance</h3>
+  <div class="rl-box rl-s2">
+    <p><strong>Skills to add:</strong> AI-Enhanced Assessment Design &nbsp;|&nbsp; Prompt Engineering for Education &nbsp;|&nbsp; AI-Assisted Rubric Development</p>
+    <p><strong>LinkedIn post idea:</strong> Share one example of an AI-resistant assessment you designed. Frame it: "I stopped trying to catch AI use. Here's what I do instead."</p>
+    <p><strong>Resume line:</strong> "Designed AI-integrated and AI-resistant assessments using prompt engineering and IgniteAI platform (Ivy Tech Community College, 2026)"</p>
+  </div>
+
+  <h3 class="sec-head sh-s2">Common Mistakes to Avoid</h3>
+  <ul class="mistake-list" aria-label="Common mistakes">
+    <li><span><strong>Using AI-generated questions without discipline-specific accuracy review</strong>:AI hallucinates facts, especially in specialized fields. Every item needs your expert eye.</span></li>
+    <li><span><strong>Assuming AI rubrics are ready to use out of the box</strong>:always review for clarity, equity, and alignment to your specific assignment.</span></li>
+    <li><span><strong>Accepting the first AI output</strong>:real value comes through iteration and refinement. One pass is rarely your best.</span></li>
+    <li><span><strong>Entering student names or IDs into AI tools</strong>:FERPA violation risk. Always use anonymized or placeholder data.</span></li>
+    <li><span><strong>Building AI-resistant assessments through restriction alone</strong>:"no AI allowed" without redesign doesn't improve learning. Design for authentic learning, not prevention.</span></li>
+  </ul>
+
+  <div class="doc-footer">
+    <span>Stage 2: Developing &nbsp;·&nbsp; AI Skill Development Plan &nbsp;·&nbsp; Ivy Tech Community College &nbsp;·&nbsp; 2026</span>
+    <span>Sessions 4–5 &nbsp;·&nbsp; 4–6 Weeks</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     STAGE 3 — INTERMEDIATE
+════════════════════════════════════════════════════════════════ -->
+<div class="stage-section s3-view" id="view-s3" aria-label="Stage 3: Intermediate">
+<div class="page-wrap">
+  <div class="doc-header">
+    <div class="doc-header-left">
+      <div class="org">Ivy Tech Community College &nbsp;·&nbsp; Faculty Professional Development</div>
+      <h1>AI Skill Development Plan for Faculty</h1>
+      <div class="doc-sub">Purposeful &amp; Practical: Teaching with AI at Ivy Tech &nbsp;·&nbsp; Sessions 6–7</div>
+    </div>
+    <div class="doc-header-right">
+      <div class="stage-badge-large badge-s3">STAGE THREE<br>Intermediate</div>
+      <div class="stage-meta">Timeline: 6–8 Weeks</div>
+    </div>
+  </div>
+
+  <div class="stage-banner s3-banner">
+    <h2>AI as a Course Design &amp; Instruction Partner</h2>
+    <p class="banner-sub">Apply Backward Design with AI assistance, write and audit learning objectives, adapt course materials across modalities, and build a personal prompt library grounded in UDL principles.</p>
+  </div>
+  <div class="pill-row" aria-label="Stage at a glance">
+    <span class="pill pill-s3">📚 Sessions 6 &amp; 7</span>
+    <span class="pill pill-s3">🕐 6–8 Weeks</span>
+    <span class="pill pill-s3">🎯 Backward Design · UDL · Prompt Libraries</span>
+  </div>
+
+  <h3 class="sec-head sh-s3">Learning Focus</h3>
+  <p class="sec-intro">AI shifts from assessment helper to full course design partner. You'll apply Backward Design with AI assistance, write and audit learning objectives at the CLO and MLO level, adapt course materials across modalities, and build a personal prompt library for instruction and student support.</p>
+
+  <h3 class="sec-head sh-s3">Specific Actions</h3>
+  <ul class="check-list" aria-label="Specific actions checklist">
+    <li><input type="checkbox"> Use AI to generate 5+ <strong>Course Learning Outcomes (CLOs)</strong>:evaluate each against Bloom's Taxonomy measurable verbs</li>
+    <li><input type="checkbox"> Use AI to <strong>audit existing learning objectives</strong> for measurability and Bloom's alignment. Document what needed revision</li>
+    <li><input type="checkbox"> Distinguish <strong>CLOs from MLOs</strong> (Session 6). Write at least 2 of each with proper scope and vertical alignment</li>
+    <li><input type="checkbox"> Use the <strong>5-step reusable prompt for modality conversion</strong> (Session 7) to adapt one existing course activity</li>
+    <li><input type="checkbox"> Apply the <strong>3-layer course personalization framework</strong> (Session 7): Course Foundation → Faculty Expertise → Modality Aligned Experience</li>
+    <li><input type="checkbox"> Build <strong>faculty instructional prompts</strong> (Session 7) from at least 4 categories: games/engagement, practice problems, student struggle analysis, scaffolding, case studies, study guides, lab procedures, controversial topics</li>
+    <li><input type="checkbox"> Build <strong>student support prompts</strong> (Session 7): simplifying topics, personalized explanations, study guides, and example problems</li>
+    <li><input type="checkbox"> Adapt one <strong>discussion activity</strong> from async → sync format (or vice versa) using Session 7's AI-assisted conversion approach</li>
+    <li><input type="checkbox"> Identify how AI supports all <strong>3 UDL principles</strong> in your course: Multiple Means of Representation, Engagement, and Expression</li>
+  </ul>
+
+  <h3 class="sec-head sh-s3">Free &amp; Low-Cost Resources</h3>
+  <div class="res-grid" role="list" aria-label="Resources">
+    <div class="res-item" role="listitem"><a href="https://claude.ai" rel="noopener noreferrer"><strong>Claude AI</strong></a><span> Free tiers</span></div>
+    <div class="res-item" role="listitem"><a href="https://udlguidelines.cast.org" rel="noopener noreferrer"><strong>UDL Guidelines</strong></a><span> Free, comprehensive</span></div>
+    <div class="res-item" role="listitem"><a href="https://ecampus.oregonstate.edu/faculty/artificial-intelligence-tools/blooms-taxonomy-revisited/" rel="noopener noreferrer"><strong>Bloom's Taxonomy with AI Resources</strong></a><span> Oregon State University </span></div>
+    <div class="res-item" role="listitem"><a href="https://ivytechccofindiana.sharepoint.com/sites/TeachingLearningCommunicationSite/SitePages/Purpo.aspx" rel="noopener noreferrer"><strong>Session 6 Slides</strong></a><span>AI in Course Design</span></div>
+    <div class="res-item" role="listitem"><a href="https://ivytechccofindiana.sharepoint.com/sites/TeachingLearningCommunicationSite/SitePages/Purpo.aspx" rel="noopener noreferrer"><strong>Session 7 Slides</strong></a><span>AI in Instruction Across Modalities</span></div>
+    <div class="res-item" role="listitem"><a href="https://ivylearn.ivytech.edu/accounts/417/external_tools/32508?launch_type=global_navigation&toolId=commons-32508" rel="noopener noreferrer"><strong>IvyLearn Commons Course Packages</strong></a><span>Contact the ID team for help with course packages</span></div>
+  </div>
+
+  <h3 class="sec-head sh-s3">Portfolio Projects</h3>
+  <p class="sec-intro">These artifacts demonstrate your ability to use AI as a strategic design partner,not just a shortcut.</p>
+  <ul class="project-list" aria-label="Portfolio project checklist">
+    <li class="proj-s3"><label><input type="checkbox"> <div><strong>Backward Design Unit Plan</strong> One complete course unit with documented AI prompts at each of the 3 Backward Design stages</div></label></li>
+    <li class="proj-s3"><label><input type="checkbox"> <div><strong>Personal Faculty Prompt Library</strong> Minimum 8 prompts across at least 4 instructional categories; annotated with purpose, discipline context, and output quality notes</div></label></li>
+    <li class="proj-s3"><label><input type="checkbox"> <div><strong>Modality-Adapted Activity</strong> Before/after documentation with the full AI prompt used for conversion</div></label></li>
+  </ul>
+
+  <h3 class="sec-head sh-s3">Readiness Checkpoints</h3>
+  <p class="cp-note cp-s3">These checkpoints are a helpful self-assessment gauge. Completing them is encouraged, but you may advance at your own discretion.</p>
+  <ul class="check-list" aria-label="Readiness checkpoints">
+    <li><label><input type="checkbox"> I can walk through all 3 stages of Backward Design and explain what AI contributes at each stage</label></li>
+    <li><label><input type="checkbox"> I have used AI to write and audit at least 5 measurable learning objectives with Bloom's alignment</label></li>
+    <li><label><input type="checkbox"> I understand the difference between CLOs and MLOs and can write both for my course</label></li>
+    <li><label><input type="checkbox"> I have used the 5-step modality conversion prompt to adapt at least one course activity successfully</label></li>
+    <li><label><input type="checkbox"> My Prompt Library contains at least 8 prompts from at least 4 different instructional categories</label></li>
+    <li><label><input type="checkbox"> I can explain how AI supports all 3 UDL principles in my specific course context</label></li>
+    <li><label><input type="checkbox"> I have adapted at least one activity for a different modality and reviewed it for accessibility</label></li>
+  </ul>
+
+  <h3 class="sec-head sh-s3">Weekly Practice Activities</h3>
+  <table class="week-table" aria-label="Weekly practice schedule">
+    <tbody>
+      <tr><td class="wk-label wk-s3">Week 1</td><td>Audit existing course objectives with AI. Ask: "Are these measurable? Do they use Bloom's verbs? What level of thinking do they require?" Document what needed to change.</td></tr>
+      <tr><td class="wk-label wk-s3">Week 2</td><td>Apply Backward Design to one new module. Document the exact prompts used for: (1) identifying outcomes, (2) planning assessment evidence, (3) designing learning experiences.</td></tr>
+      <tr><td class="wk-label wk-s3">Week 3</td><td>Use the 5-step modality conversion prompt (Session 7) on one existing activity. Review for accessibility and student experience before using it.</td></tr>
+      <tr><td class="wk-label wk-s3">Week 4</td><td>Build 4 faculty instructional prompts from Session 7's categories for your discipline. Test each and note output quality.</td></tr>
+      <tr><td class="wk-label wk-s3">Week 5</td><td>Build 4 student support prompts. Test each yourself as if you were a student in your course. Is the response helpful and appropriate for your students' level?</td></tr>
+      <tr><td class="wk-label wk-s3">Weeks 6–8</td><td>Compile and annotate your full Prompt Library. For each prompt: purpose, discipline context, and an output quality rating (1–3 stars) with notes on what to refine.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-head sh-s3">Resume &amp; LinkedIn Guidance</h3>
+  <div class="rl-box rl-s3">
+    <p><strong>Skills to add:</strong> AI-Assisted Instructional Design &nbsp;|&nbsp; Backward Design with AI Integration &nbsp;|&nbsp; Cross-Modality Course Adaptation</p>
+    <p><strong>LinkedIn post idea:</strong> Share a before/after of a learning objective you improved with AI. Ask colleagues: "How are you using AI in course design?" Offer to share your prompt library with anyone who replies.</p>
+    <p><strong>Resume line:</strong> "Redesigned course materials using AI-assisted Backward Design; built cross-modality instructional prompt library for [discipline] (Ivy Tech Community College, 2026)"</p>
+  </div>
+
+  <h3 class="sec-head sh-s3">Common Mistakes to Avoid</h3>
+  <ul class="mistake-list" aria-label="Common mistakes">
+    <li><span><strong>Starting with activities before identifying desired outcomes</strong>:Backward Design requires beginning with what students should know and do, not what you want to cover.</span></li>
+    <li><span><strong>Accepting AI-generated objectives without checking Bloom's specificity</strong>:"understand," "know," and "appreciate" are not measurable. Push AI for observable, assessable verbs.</span></li>
+    <li><span><strong>Building a prompt library but never refining it</strong>:prompts improve through iteration. Annotate and revise; don't just collect.</span></li>
+    <li><span><strong>Using AI to replace your content expertise</strong>:you know your discipline and students. AI is your design assistant, not your author.</span></li>
+    <li><span><strong>Skipping an accessibility review after modality conversion</strong>:AI-adapted content doesn't automatically meet UDL standards. Review through a student lens.</span></li>
+  </ul>
+
+  <div class="doc-footer">
+    <span>Stage 3: Intermediate &nbsp;·&nbsp; AI Skill Development Plan &nbsp;·&nbsp; Ivy Tech Community College &nbsp;·&nbsp; 2026</span>
+    <span>Sessions 6–7 &nbsp;·&nbsp; 6–8 Weeks</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     STAGE 4 — ADVANCED
+════════════════════════════════════════════════════════════════ -->
+<div class="stage-section s4-view" id="view-s4" aria-label="Stage 4: Advanced">
+<div class="page-wrap">
+  <div class="doc-header">
+    <div class="doc-header-left">
+      <div class="org">Ivy Tech Community College &nbsp;·&nbsp; Faculty Professional Development</div>
+      <h1>AI Skill Development Plan for Faculty</h1>
+      <div class="doc-sub">Purposeful &amp; Practical: Teaching with AI at Ivy Tech &nbsp;·&nbsp; Sessions 8–9</div>
+    </div>
+    <div class="doc-header-right">
+      <div class="stage-badge-large badge-s4">STAGE FOUR<br>Advanced</div>
+      <div class="stage-meta">Timeline: Ongoing</div>
+    </div>
+  </div>
+
+  <div class="stage-banner s4-banner">
+    <h2>Authentic Assessment Design &amp; Faculty Leadership</h2>
+    <p class="banner-sub">Apply the VOICE Framework, move beyond AI detectors, connect AI learning to student career readiness through NACE 2026 data, and begin supporting colleagues as an AI resource on campus.</p>
+  </div>
+  <div class="pill-row" aria-label="Stage at a glance">
+    <span class="pill pill-s4">📚 Sessions 8 &amp; 9</span>
+    <span class="pill pill-s4">🕐 Ongoing</span>
+    <span class="pill pill-s4">🎯 VOICE Framework · Authentic Assessment · Leadership</span>
+  </div>
+
+  <h3 class="sec-head sh-s4">Learning Focus</h3>
+  <p class="sec-intro">You move from individual practice to institutional leadership. You'll design AI-resilient and AI-integrated authentic assessments using the VOICE Framework, understand why AI detectors are not a reliable solution, connect AI learning to student career readiness through NACE 2026 data, and begin supporting colleagues as an AI resource on campus.</p>
+
+  <h3 class="sec-head sh-s4">Specific Actions</h3>
+  <ul class="check-list" aria-label="Specific actions checklist">
+    <li><input type="checkbox"> Audit your top 3 current assignments (Session 8): Discursive or Design approach? AI-vulnerable or AI-resilient? What one change makes each more learning-rich?</li>
+    <li><input type="checkbox"> Apply the <strong>VOICE Framework</strong> (Session 8) to redesign at least one high-stakes assignment with all 5 components:</li>
+      <ul class="sub-dot-list">
+          <li><strong>V</strong> → Verification of Process: students document the learning journey, not just the product</li>
+          <li><strong>O</strong> → Ownership Through Reflection: students explain their thinking and decision-making</li>
+          <li><strong>I</strong> → Iterative Stages: multiple submission points that prevent last-minute AI generation</li>
+          <li><strong>C</strong> → Collaborative Engagement: peer review, discussion integration, or instructor check-ins</li>
+          <li><strong>E</strong> → Emphasis on Authenticity: real-world context, personal application, discipline-specific stakes</li>
+      </ul>
+    <li><input type="checkbox"> Design one <strong>AI-resilient assignment</strong> using the "Coach for the Approach" model (Session 8)</li>
+    <li><input type="checkbox"> Design one <strong>AI-integrated assignment</strong> where students intentionally use AI with transparency and reflection requirements (Session 8) </li>
+    <li><input type="checkbox"> Review <strong>AI detector research</strong> (Session 8) and commit to alternative integrity strategies:
+      <ul class="sub-dot-list">
+        <li>Weber-Wulff et al. (2023): detectors &lt;80% accurate; drops to 26% after paraphrasing</li>
+        <li>Stanford/Liang et al.: 61.3% false positive rate for English Language Learner (ELL) writers</li>
+        <li>Turnitin CPO: ~15% of AI text passes undetected; ~4% false positive rate</li>
+      </ul>
+    </li>
+    <li><input type="checkbox"> Review <strong>NACE 2026 data</strong> (Session 9): AI job postings rose from 10.5% → 16.5% mentioning AI; and 13.3% → 35% requiring AI skills</li>
+    <li><input type="checkbox"> Identify the <strong>3 industry AI soft skills</strong> (Session 9): Connect to your students' careers with a focus on (1) Responsible &amp; Appropriate Use, (2) Communicating with AI, (3) Communicating AI Results</li>
+    <li><input type="checkbox"> Research <strong>discipline-specific AI applications</strong> in your field. Identify 3 authentic tasks your students will do with AI in their careers (Session 9)</li>
+    <li><input type="checkbox"> Facilitate or participate in a <strong>Discipline Dialogue Discussion</strong> (Session 9) with 2–3 peers about AI in your field</li>
+    <li><input type="checkbox"> Share your AI learning with at least <strong>1 colleague</strong> via informal mentoring, a resource share, or a learning conversation</li>
+  </ul>
+
+  <h3 class="sec-head sh-s4">Free &amp; Low-Cost Resources</h3>
+  <div class="res-grid" role="list" aria-label="Resources">
+    <div class="res-item" role="listitem"><a href="https://ivytechccofindiana.sharepoint.com/sites/TeachingLearningCommunicationSite/SitePages/Purpo.aspx" rel="noopener noreferrer"><strong>Session 8 Slides</strong></a><span>AI-Resilient &amp; AI-Integrated Assignments</span></div>
+    <div class="res-item" role="listitem"><a href="https://ivytechccofindiana.sharepoint.com/sites/TeachingLearningCommunicationSite/SitePages/Purpo.aspx" rel="noopener noreferrer"><strong>Session 9 Slides</strong></a><span>AI Across the Disciplines</span></div>
+    <div class="res-item" role="listitem"><a href="https://naceweb.org" rel="noopener noreferrer"><strong>NACE 2026 Job Outlook</strong></a><span> Free executive summary</span></div>
+    <div class="res-item" role="listitem"><a href="https://anthropic.com" rel="noopener noreferrer"><strong>Anthropic Labor Market Research</strong></a><span> Free reports on AI &amp; workforce</span></div>
+    <div class="res-item" role="listitem"><a href="https://canva.com" rel="noopener noreferrer"><strong>Canva Whiteboard</strong></a><span> Free; great for Discipline Dialogues</span></div>
+    <div class="res-item" role="listitem"><a href="https://link.ivytech.edu/ai-resources" rel="noopener noreferrer"><strong>AI Faculty Resources</strong></a><span>Contact your campus for campus-specific resources</span></div>
+  </div>
+
+  <h3 class="sec-head sh-s4">Portfolio Projects</h3>
+  <p class="sec-intro">These artifacts demonstrate advanced AI integration and position you as a credible AI leader in your discipline and institution.</p>
+  <ul class="project-list" aria-label="Portfolio project checklist">
+    <li class="proj-s4"><label><input type="checkbox"> <div><strong>VOICE-Designed Assignment Package</strong> Complete rubric, AI integration instructions, and student reflection prompt; all 5 VOICE components documented</div></label></li>
+    <li class="proj-s4"><label><input type="checkbox"> <div><strong>AI-Across-Disciplines Curriculum Map</strong> 3–5 specific, career-relevant AI applications in your field with NACE 2026 alignment</div></label></li>
+    <li class="proj-s4"><label><input type="checkbox"> <div><strong>"Coach for the Approach" Case Study</strong> One anonymized example of coaching a student through AI use, with your reflection</div></label></li>
+    <li class="proj-s4"><label><input type="checkbox"> <div><strong>Colleague Presentation or Workshop Proposal</strong> "AI in [Your Discipline]: What We Need to Know". Packaged and ready for a department meeting, faculty learning community, or conference</div></label></li>
+  </ul>
+
+  <h3 class="sec-head sh-s4">Readiness Checkpoints</h3>
+  <p class="cp-note cp-s4">These checkpoints are a helpful self-assessment gauge. Completing them is encouraged, but you may advance at your own discretion.</p>
+  <ul class="check-list" aria-label="Readiness checkpoints">
+    <li><label><input type="checkbox"> I can explain all 5 VOICE components and apply each to a real assignment in my course</label></li>
+    <li><label><input type="checkbox"> I have redesigned at least one assignment using VOICE principles and have used or plan to use it</label></li>
+    <li><label><input type="checkbox"> I have designed one AI-resilient AND one AI-integrated assignment, with clear design rationale for each</label></li>
+    <li><label><input type="checkbox"> I can explain why AI detectors are unreliable (with research citations) and articulate my alternative integrity approach</label></li>
+    <li><label><input type="checkbox"> I have reviewed NACE 2026 data and identified specific AI competencies relevant to my students' careers</label></li>
+    <li><label><input type="checkbox"> I can name 3+ discipline-specific AI applications my students will encounter in their careers</label></li>
+    <li><label><input type="checkbox"> I have facilitated or participated in a Discipline Dialogue Discussion with peers</label></li>
+    <li><label><input type="checkbox"> I have shared AI resources or knowledge with at least one colleague</label></li>
+    <li><label><input type="checkbox"> I have a concrete plan for ongoing AI professional development beyond this webinar series</label></li>
+  </ul>
+
+  <h3 class="sec-head sh-s4">Weekly Practice Activities</h3>
+  <table class="week-table" aria-label="Weekly practice schedule">
+    <tbody>
+      <tr><td class="wk-label wk-s4">Weeks 1–2</td><td>Audit your top 3 assignments using the Discursive vs. Design lens. For each: Is it AI-vulnerable? What one change (a reflection prompt, an iterative stage, or real-world context) would make it more learning-rich?</td></tr>
+      <tr><td class="wk-label wk-s4">Weeks 3–4</td><td>Redesign one assignment using all 5 VOICE components. Get peer feedback from a Stage 3 or 4 colleague before implementing. Document what you changed and why.</td></tr>
+      <tr><td class="wk-label wk-s4">Weeks 5–6</td><td>Research AI in your discipline. Find 3 specific examples of AI tools or tasks in your industry. Bring this to students as concrete career context connected to their professional futures.</td></tr>
+      <tr><td class="wk-label wk-s4">Weeks 7–8</td><td>Facilitate a Discipline Dialogue Discussion with 2–3 peers (use Canva Whiteboard for async or a meeting for sync). Document 3 key insights from the conversation.</td></tr>
+      <tr><td class="wk-label wk-s4">Week 9+</td><td>Begin informally mentoring a Stage 1 colleague. Propose one professional contribution: a department share-out, a faculty learning community session, a conference proposal, or a co-authored resource.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-head sh-s4">Resume &amp; LinkedIn Guidance</h3>
+  <div class="rl-box rl-s4">
+    <p><strong>Skills to add:</strong> AI-Integrated Curriculum Design &nbsp;|&nbsp; VOICE Framework Assessment Design &nbsp;|&nbsp; AI Faculty Leadership &nbsp;|&nbsp; Authentic Assessment Development &nbsp;|&nbsp; Academic Integrity in the AI Era</p>
+    <p><strong>LinkedIn article idea:</strong> Publish 500–800 words on AI in your discipline. Frame the post around student career readiness and NACE 2026 data. Tag your professional association and relevant Ivy Tech colleagues.</p>
+    <p><strong>Resume line:</strong> "Developed AI-resilient and AI-integrated authentic assessments using the VOICE Framework; facilitated Discipline Dialogue Discussions; served as AI resource for faculty colleagues (Ivy Tech Community College, 2026)"</p>
+    <p><strong>Consider:</strong> Proposing a presentation at a discipline-specific conference, state teaching conference (e.g., ISETA), or an Ivy Tech faculty development event.</p>
+  </div>
+
+  <h3 class="sec-head sh-s4">Common Mistakes to Avoid</h3>
+  <ul class="mistake-list" aria-label="Common mistakes">
+    <li><span><strong>Relying on AI detectors as your academic integrity strategy</strong>:research shows they are unreliable and discriminatory against ELL writers. Build integrity through design, not detection.</span></li>
+    <li><span><strong>Designing AI-integrated assignments without teaching students how to use AI thoughtfully</strong>:"Use AI" is not a learning objective. AI integration requires explicit instruction.</span></li>
+    <li><span><strong>Positioning yourself as an "AI evangelist" without acknowledging valid concerns</strong>:balanced, evidence-based leadership is more credible and sustainable.</span></li>
+    <li><span><strong>Skipping the reflection components of VOICE</strong>:Ownership and Verification are what make assignments learning-rich. Without them, you have a different assignment, not a VOICE-designed one.</span></li>
+    <li><span><strong>Treating Stage 4 as a destination</strong>:AI is evolving rapidly. Commit to continuous, community-based learning. This is a launching pad, not a finish line.</span></li>
+    <li><span><strong>Going solo</strong>:the strongest AI integration work happens in community. Find your people. Share your work. Invite others in.</span></li>
+  </ul>
+
+  <div class="doc-footer">
+    <span>Stage 4: Advanced &nbsp;·&nbsp; AI Skill Development Plan &nbsp;·&nbsp; Ivy Tech Community College &nbsp;·&nbsp; 2026</span>
+    <span>Sessions 8–9 &nbsp;·&nbsp; Ongoing</span>
+  </div>
+</div>
+</div>
+
+</main><!-- end #main-content -->
+
+<script>
+// ─── VIEW SWITCHER ─────────────────────────────────────────────────
+const VIEWS = ['overview','s1','s2','s3','s4'];
+const ACTIVE_CLASS = { overview:'active-s0', s1:'active-s1', s2:'active-s2', s3:'active-s3', s4:'active-s4' };
+
+function showView(target) {
+  // Toggle section visibility
+  document.getElementById('view-overview').style.display = target === 'overview' ? 'block' : 'none';
+  ['s1','s2','s3','s4'].forEach(id => {
+    const el = document.getElementById('view-' + id);
+    if (el) el.style.display = target === id ? 'block' : 'none';
+  });
+
+  // Update ARIA + active class on nav buttons
+  document.querySelectorAll('.snav-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.classList.remove('active-s0','active-s1','active-s2','active-s3','active-s4');
+  });
+  const activeBtn = document.getElementById('btn-' + target);
+  if (activeBtn) {
+    activeBtn.setAttribute('aria-pressed', 'true');
+    activeBtn.classList.add(ACTIVE_CLASS[target]);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Initialise to overview
+showView('overview');
+</script>
+</body>
+</html>
